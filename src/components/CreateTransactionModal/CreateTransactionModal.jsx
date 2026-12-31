@@ -5,7 +5,7 @@ import {
   validateAccountNumber,
   validateAccountHolderName,
   validateAmount,
-} from "../../shared/validators/transaction";
+} from "../../tools/validators/transaction";
 import { createTransaction } from "../../tools/transactions";
 import styles from "./CreateTransactionModal.module.css";
 
