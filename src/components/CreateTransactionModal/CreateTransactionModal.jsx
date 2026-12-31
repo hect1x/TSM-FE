@@ -1,5 +1,11 @@
 import { useState } from "react";
 import { Button, FormField } from "../../shared";
+import {
+  validateTransactionDate,
+  validateAccountNumber,
+  validateAccountHolderName,
+  validateAmount,
+} from "../../shared/validators/transaction";
 import { createTransaction } from "../../api";
 import styles from "./CreateTransactionModal.module.css";
 
@@ -10,27 +16,33 @@ const EMPTY_FORM = {
   "Amount": "",
 };
 
+const validateTransactionForm = (form) => {
+  const errors = {};
+  const dateError = validateTransactionDate(form["Transaction Date"]);
+  if (dateError) errors["Transaction Date"] = dateError;
+  const accountNumberError = validateAccountNumber(form["Account Number"]);
+  if (accountNumberError) errors["Account Number"] = accountNumberError;
+  const accountHolderNameError = validateAccountHolderName(form["Account Holder Name"]);
+  if (accountHolderNameError) errors["Account Holder Name"] = accountHolderNameError;
+  const amountError = validateAmount(form["Amount"]);
+  if (amountError) errors["Amount"] = amountError;
+  return errors;
+};
+
 export default function CreateTransactionModal({ onClose, onCreated }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
-  const set = (field) => (e) =>
-    setForm((prev) => ({ ...prev, [field]: e.target.value }));
-
-  const validate = () => {
-    const next = {};
-    if (!form["Transaction Date"]) next["Transaction Date"] = "Required";
-    if (!form["Account Number"].trim()) next["Account Number"] = "Required";
-    if (!form["Account Holder Name"].trim()) next["Account Holder Name"] = "Required";
-    if (!form["Amount"] || isNaN(Number(form["Amount"])) || Number(form["Amount"]) <= 0)
-      next["Amount"] = "Enter a valid amount";
-    return next;
+  const set = (field, validator) => (e) => {
+    const value = e.target.value;
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => ({ ...prev, [field]: validator(value) }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const next = validate();
+    const next = validateTransactionForm(form);
     if (Object.keys(next).length) {
       setErrors(next);
       return;
@@ -61,7 +73,7 @@ export default function CreateTransactionModal({ onClose, onCreated }) {
             label="Transaction Date"
             type="date"
             value={form["Transaction Date"]}
-            onChange={set("Transaction Date")}
+            onChange={set("Transaction Date", validateTransactionDate)}
             error={errors["Transaction Date"]}
             required
           />
@@ -70,7 +82,7 @@ export default function CreateTransactionModal({ onClose, onCreated }) {
             label="Account Number"
             placeholder="XXXX-XXXX-XXXX"
             value={form["Account Number"]}
-            onChange={set("Account Number")}
+            onChange={set("Account Number", validateAccountNumber)}
             error={errors["Account Number"]}
             required
           />
@@ -79,7 +91,7 @@ export default function CreateTransactionModal({ onClose, onCreated }) {
             label="Account Holder Name"
             placeholder="Full name"
             value={form["Account Holder Name"]}
-            onChange={set("Account Holder Name")}
+            onChange={set("Account Holder Name", validateAccountHolderName)}
             error={errors["Account Holder Name"]}
             required
           />
@@ -91,7 +103,7 @@ export default function CreateTransactionModal({ onClose, onCreated }) {
             min="0.01"
             step="0.01"
             value={form["Amount"]}
-            onChange={set("Amount")}
+            onChange={set("Amount", validateAmount)}
             error={errors["Amount"]}
             required
           />
