@@ -109,3 +109,43 @@ frontend/
 ```
 
 Each component under `shared/` is self-contained: a `.jsx` file, a `.module.css` file for scoped styles, and an `index.js` re-export. The `tools/` directory holds logic that is not tied to any specific component.
+
+---
+
+## Testing
+
+### Running the tests
+
+```bash
+npm test
+```
+
+This runs the full test suite once using Vitest and exits with a pass/fail result.
+
+### What the tests cover
+
+The tests live in `src/tools/validators/transaction.test.js` and cover all four field validators:
+
+| Validator | Cases tested |
+|---|---|
+| `validateTransactionDate` | Empty input, future date, today's date, past date |
+| `validateAccountNumber` | Empty input, whitespace-only, letters in value, valid format, over 128 characters |
+| `validateAccountHolderName` | Empty input, whitespace-only, valid name, over 128 characters |
+| `validateAmount` | Empty input, non-numeric, zero, negative number, valid decimal, minimum positive value |
+
+### Manual testing
+
+1. Start the backend (see `../backend/README.md`), then run the frontend:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in a browser.
+
+2. **Get Transactions:** Click the "Get Transactions" button. The table should populate with transaction data from the backend.
+
+3. **Add Transaction modal:** Click "Add Transaction" to open the form. To verify validation errors, try the following:
+   - Leave a field blank and move to the next — the field should show "Required".
+   - Enter a future date (e.g. tomorrow) in the Transaction Date field — it should show "Date cannot be in the future".
+   - Enter letters in the Account Number field (e.g. `ABC`) — it should show "Only numbers and hyphens allowed".
+   - Enter `0` or a negative number in the Amount field — it should show "Enter a valid amount".
+   - The Submit button stays disabled until all fields are valid.
