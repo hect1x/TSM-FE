@@ -6,7 +6,7 @@ import {
   validateAccountHolderName,
   validateAmount,
 } from "../../shared/validators/transaction";
-import { createTransaction } from "../../api";
+import { createTransaction } from "../../tools/transactions";
 import styles from "./CreateTransactionModal.module.css";
 
 const EMPTY_FORM = {
