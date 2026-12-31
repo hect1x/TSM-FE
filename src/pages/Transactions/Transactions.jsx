@@ -27,8 +27,8 @@ export default function Transactions() {
       .finally(() => setLoading(false));
   };
 
-  const handleCreated = (newTransaction) => {
-    setTransactions((prev) => [...prev, newTransaction]);
+  const handleCreated = () => {
+    window.location.reload();
   };
 
   return (
