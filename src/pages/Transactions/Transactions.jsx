@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchTransactions } from "../../api";
+import { fetchTransactions } from "../../tools/transactions";
 import { Button, Table } from "../../shared";
 import CreateTransactionModal from "../../components/CreateTransactionModal";
 
