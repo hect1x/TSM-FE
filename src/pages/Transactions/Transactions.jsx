@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchTransactions } from "../../tools/transactions";
 import { Button, Table } from "../../shared";
 import CreateTransactionModal from "../../components/CreateTransactionModal";
@@ -14,10 +14,10 @@ const COLUMNS = [
 export default function Transactions() {
   const [transactions, setTransactions] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
 
-  const handleFetch = () => {
+  const load = () => {
     setLoading(true);
     setError(null);
     setTransactions([]);
@@ -26,6 +26,10 @@ export default function Transactions() {
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   };
+
+  useEffect(() => { load(); }, []);
+
+  const handleFetch = () => load();
 
   const handleCreated = () => {
     window.location.reload();
