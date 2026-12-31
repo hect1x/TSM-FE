@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = "http://localhost:5000/api"; // this can be extracted into an env constant in the future, but avoided currently for simplicity
 
 export default async function apiFetch(method, url, body = null) {
   const options = {

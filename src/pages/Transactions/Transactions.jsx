@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { fetchTransactions } from "../../tools/transactions";
 import { Button, Table } from "../../shared";
 import CreateTransactionModal from "../../components/CreateTransactionModal";
@@ -14,15 +14,18 @@ const COLUMNS = [
 export default function Transactions() {
   const [transactions, setTransactions] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
-  useEffect(() => {
+  const handleFetch = () => {
+    setLoading(true);
+    setError(null);
+    setTransactions([]);
     fetchTransactions()
       .then(setTransactions)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
-  }, []);
+  };
 
   const handleCreated = (newTransaction) => {
     setTransactions((prev) => [...prev, newTransaction]);
@@ -32,18 +35,19 @@ export default function Transactions() {
     <main style={{ padding: "32px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
         <h1 style={{ margin: 0 }}>Transactions</h1>
-        <Button variant="primary" onClick={() => setShowModal(true)}>
-          Add Transaction
-        </Button>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <Button variant="secondary" onClick={handleFetch} disabled={loading}>
+            {loading ? "Loading…" : "Get Transactions"}
+          </Button>
+          <Button variant="primary" onClick={() => setShowModal(true)}>
+            Add Transaction
+          </Button>
+        </div>
       </div>
 
       {error && <p style={{ color: "red" }}>{error}</p>}
 
-      {loading ? (
-        <p style={{ color: "var(--text)" }}>Loading…</p>
-      ) : (
-        <Table columns={COLUMNS} rows={transactions} emptyMessage="No transactions yet." />
-      )}
+      <Table columns={COLUMNS} rows={transactions} emptyMessage="No transactions yet." />
 
       {showModal && (
         <CreateTransactionModal
