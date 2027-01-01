@@ -149,3 +149,20 @@ The tests live in `src/tools/validators/transaction.test.js` and cover all four 
    - Enter letters in the Account Number field (e.g. `ABC`) — it should show "Only numbers and hyphens allowed".
    - Enter `0` or a negative number in the Amount field — it should show "Enter a valid amount".
    - The Submit button stays disabled until all fields are valid.
+
+---
+
+## AI Usage
+
+This project was built with the assistance of [Kiro](https://kiro.dev), an AI coding assistant.
+
+Kiro was used throughout the development process to:
+
+- Scaffold the React + Vite project structure (pages, shared components, tools)
+- Build reusable components — Button, FormField, and Table — with CSS Modules
+- Implement the `apiFetch` wrapper and transaction API functions
+- Write the real-time field validators and wire them into the modal form
+- Set up Vitest and write the validator test suite
+- Write and refine this README
+
+All code was reviewed and approved at each step. Structural decisions — such as separating shared UI components from tools, and keeping validators in the tools directory rather than alongside components — were made collaboratively, with Kiro providing reasoning for each choice.
